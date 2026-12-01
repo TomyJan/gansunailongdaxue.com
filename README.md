@@ -24,6 +24,7 @@ pnpm run dev
 | 变量               | 用途                                         | 默认值                                 |
 | ------------------ | -------------------------------------------- | -------------------------------------- |
 | `SITE_NAME`        | 浏览器标题、页面标题、描述及校徽替代文字     | `甘肃奶龙大学`                         |
+| `SITE_URL`         | 正式 HTTPS 域名；用于 canonical、sitemap、robots 和 llms.txt | `https://xn--psszg58cy52cu6lj57b.com/` |
 | `STICKER_TXT`      | 首页贴纸文本                                 | `奶龙出没`                             |
 | `GO_BTN_TXT`       | 主按钮文本                                   | `GO`                                   |
 | `GO_BTN_TGT`       | 主按钮跳转地址                               | `https://www.lut.edu.cn/`              |
@@ -84,6 +85,10 @@ pnpm exec wrangler secret put UMAMI_SHARE_URL --name gansunaiwadaxue-com
 | ------------------ | ----------------------- | -------------- | -------------- | -------------------------- |
 | `甘肃奶龙大学.com` | `gansunailongdaxue-com` | `甘肃奶龙大学` | `GO`           | `https://www.lut.edu.cn/`  |
 | `甘肃奶蛙大学.com` | `gansunaiwadaxue-com`   | `甘肃奶蛙大学` | `前往红柳易办` | `https://home.lut.edu.cn/` |
+
+每个 Worker 都应配置自己的 `SITE_URL` 为正式 HTTPS 根域名；该值会写入对应构建产物的 canonical、sitemap.xml、robots.txt 和 llms.txt。不要使用 Workers Preview 地址作为正式站点地址。
+
+`robots.txt` 当前允许公开页面和页面资源被搜索引擎、AI 搜索、用户发起的网页读取及模型训练爬虫抓取。`llms.txt` 是按实际公开页面维护的简短索引，不保证任何服务会读取或收录。Workers.dev 地址通过静态资源响应头标记为 `noindex`；自定义正式域名仍可索引。
 
 1. 在 Worker 的「Settings → Build」中连接仓库，生产分支设为 `master`，项目根目录使用仓库根目录。**构建命令留空**：部署时 Wrangler 会按 `wrangler.jsonc` 的 `build.command` 执行 `pnpm run build`，无需在两个阶段重复构建和下载图片。
 2. 在「Build variables and secrets」中设置构建变量。奶龙站可省略；奶蛙站设置上表的三个变量，可另设 `STICKER_TXT=奶蛙出没`。其余变量按需添加。

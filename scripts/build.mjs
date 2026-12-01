@@ -3,7 +3,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnvFile } from "node:process";
-import { renderPage } from "./site-config.mjs";
+import { renderDiscovery, renderPage } from "./site-config.mjs";
 import { loadBuildImages } from "./build-images.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -50,9 +50,11 @@ const pages = await Promise.all(
       process.env,
       commit,
       images,
+      path,
     ),
   ]),
 );
+const discovery = renderDiscovery(process.env);
 
 const output = new URL("dist/", root);
 await mkdir(output, { recursive: true });
@@ -69,5 +71,10 @@ await Promise.all(
 );
 await Promise.all(
   pages.map(([path, html]) => writeFile(new URL(`dist/${path}`, root), html)),
+);
+await Promise.all(
+  Object.entries(discovery).map(([path, content]) =>
+    writeFile(new URL(`dist/${path}`, root), content, "utf8"),
+  ),
 );
 console.log(`Built static page for commit ${commit.slice(0, 7)}.`);

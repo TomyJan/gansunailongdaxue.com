@@ -167,9 +167,11 @@ test("每个字段均可独立配置，缺失和空白使用各自默认值", ()
     assert.equal(renderPage(token, {}, commit), value);
     assert.equal(renderPage(token, { [name]: "  " }, commit), value);
     const custom =
-      name.endsWith("URL") || name.endsWith("TGT") || name.endsWith("LINK")
-        ? "https://custom.example/value"
-        : "自定义值";
+      name === "SITE_URL"
+        ? "https://custom.example/"
+        : name.endsWith("URL") || name.endsWith("TGT") || name.endsWith("LINK")
+          ? "https://custom.example/value"
+          : "自定义值";
     assert.equal(renderPage(token, { [name]: custom }, commit), custom);
   }
 });
