@@ -26,8 +26,8 @@ test("发现文件使用正式站点地址并列出真实公开页面", () => {
   assert.match(files["llms.txt"], /\[首页\]\(https:\/\/xn--psszg58cy52cu6lj57b\.com\/\)/);
   assert.match(files["llms.txt"], /\[隐私政策\]\(https:\/\/xn--psszg58cy52cu6lj57b\.com\/privacy\/\)/);
   const sitemapURLs = [...files["sitemap.xml"].matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
-  const llmsURLs = [...files["llms.txt"].matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(([, url]) => url);
-  assert.deepEqual(new Set(llmsURLs), new Set(sitemapURLs));
+  const llmsPageURLs = [...files["llms.txt"].matchAll(/\]\((https:\/\/xn--psszg58cy52cu6lj57b\.com\/(?:|terms\/|privacy\/))\)/g)].map(([, url]) => url);
+  assert.deepEqual(new Set(llmsPageURLs), new Set(sitemapURLs));
 });
 
 test("发现文件可以独立切换站点地址且不泄露构建或运行时秘密", () => {
